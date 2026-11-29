@@ -61,9 +61,9 @@ class GlossVideoDynamicStorage(import_string(settings.GLOSS_VIDEO_FILE_STORAGE))
         client.put_object_acl(**object_args, ACL='public-read' if is_public else 'private')
 
         current = client.get_object_tagging(**object_args)['TagSet']
-        tag_set = [tag for tag in current if tag['Key'] != 'visibility']
+        tag_set = [tag for tag in current if tag['Key'] != 'Visibility']
         if is_public:
-            tag_set.append({'Key': 'visibility', 'Value': 'public'})
+            tag_set.append({'Key': 'Visibility', 'Value': 'public'})
 
         if tag_set != current:
             client.put_object_tagging(**object_args, Tagging={'TagSet': tag_set})
