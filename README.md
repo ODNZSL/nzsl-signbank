@@ -118,12 +118,10 @@ By default, the normal filesystem-based file storage engine will be used. This i
 
 See [example.env](example.env) for more information about these variables. If you have set up infrastructure using the [Terraform config](https://github.com/odnzsl/nzsl-infrastructure), the output of applying a Terraform plan includes the bucket name and AWS keypair that are created by this configuration.
 
-Optionally, Signbank can serve its files through its own CloudFront distribution instead of presigned S3 URLs
-by setting all three of:
+Optionally, Signbank can serve its files through CloudFront instead of presigned S3 URLs
+by setting `AWS_CLOUDFRONT_HOST` to the domain of a CloudFront distribution.
 
-- AWS_CLOUDFRONT_HOST - the domain of a distribution that requires signed URLs
-- AWS_CLOUDFRONT_KEY_PAIR_ID - the ID of a public key in one of the distribution's trusted key groups
-- AWS_CLOUDFRONT_KEY - the matching PEM private key
+To continue using signed URLs, set `AWS_CLOUDFRONT_KEY_PAIR_ID` and `AWS_CLOUDFRONT_KEY`
 
 
 ## Secrets
