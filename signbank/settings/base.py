@@ -255,7 +255,7 @@ if os.getenv('AWS_STORAGE_BUCKET_NAME'):
     # Serve signed file URLs from a Signbank-only CloudFront distribution instead of
     AWS_S3_CUSTOM_DOMAIN = os.getenv('AWS_CLOUDFRONT_HOST', '')
     AWS_CLOUDFRONT_KEY_ID = os.getenv('AWS_CLOUDFRONT_KEY_PAIR_ID', '')
-    AWS_CLOUDFRONT_KEY = os.getenv('AWS_CLOUDFRONT_KEY', '').replace('\\n', '\n')
+    AWS_CLOUDFRONT_KEY = os.getenv('AWS_CLOUDFRONT_PRIVATE_KEY', '').replace('\\n', '\n')
 
 else:
     GLOSS_VIDEO_FILE_STORAGE = 'signbank.video.models.GlossVideoStorage'
