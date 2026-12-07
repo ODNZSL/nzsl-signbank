@@ -257,6 +257,9 @@ if os.getenv('AWS_STORAGE_BUCKET_NAME'):
     AWS_CLOUDFRONT_KEY_ID = os.getenv('AWS_CLOUDFRONT_KEY_PAIR_ID', '')
     AWS_CLOUDFRONT_KEY = os.getenv('AWS_CLOUDFRONT_PRIVATE_KEY', '').replace('\\n', '\n')
 
+    # Set to true in heroku to disable setting acls on S3 objects.
+    AWS_S3_DISABLE_OBJECT_ACLS = bool(os.getenv('AWS_S3_DISABLE_OBJECT_ACLS'))
+
 else:
     GLOSS_VIDEO_FILE_STORAGE = 'signbank.video.models.GlossVideoStorage'
 
