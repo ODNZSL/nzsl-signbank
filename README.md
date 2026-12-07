@@ -121,7 +121,7 @@ See [example.env](example.env) for more information about these variables. If yo
 Optionally, Signbank can serve its files through CloudFront instead of presigned S3 URLs
 by setting `AWS_CLOUDFRONT_HOST` to the domain of a CloudFront distribution.
 
-To continue using signed URLs, set `AWS_CLOUDFRONT_KEY_PAIR_ID` and `AWS_CLOUDFRONT_KEY`
+To continue using presigned URLs with CloudFront, also set `AWS_CLOUDFRONT_KEY_PAIR_ID` and `AWS_CLOUDFRONT_KEY`.
 
 
 ## Secrets
