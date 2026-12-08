@@ -58,7 +58,7 @@ class GlossVideoDynamicStorage(import_string(settings.GLOSS_VIDEO_FILE_STORAGE))
         client = self.bucket.meta.client
         object_args = {'Bucket': self.bucket.name, 'Key': name}
 
-        if not getattr(settings, 'AWS_S3_DISABLE_OBJECT_ACLS', False):
+        if settings.AWS_S3_SET_OBJECT_ACLS:
             client.put_object_acl(**object_args, ACL='public-read' if is_public else 'private')
 
         current = client.get_object_tagging(**object_args)['TagSet']
