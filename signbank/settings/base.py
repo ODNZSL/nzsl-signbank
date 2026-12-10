@@ -260,6 +260,9 @@ if os.getenv('AWS_STORAGE_BUCKET_NAME'):
 else:
     GLOSS_VIDEO_FILE_STORAGE = 'signbank.video.models.GlossVideoStorage'
 
+# Set to false in heroku to disable setting acls on S3 objects.
+AWS_S3_SET_OBJECT_ACLS = os.getenv('AWS_S3_SET_OBJECT_ACLS', 'true').lower() == 'true'
+
 DICTIONARY_VIDEOS_HOST = os.getenv("DICTIONARY_VIDEOS_HOST", "")
 
 NZSL_SHARE_HOSTNAME = os.getenv('NZSL_SHARE_HOSTNAME')
