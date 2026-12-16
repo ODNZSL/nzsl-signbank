@@ -390,3 +390,9 @@ span.gloss-keywords mark {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
 }
+
+/* Video preview on hover in gloss lists (video-tooltip.js). Let the pointer
+   pass through, so the preview never blocks the gloss link it belongs to. */
+.ui-tooltip {
+    pointer-events: none;
+}
