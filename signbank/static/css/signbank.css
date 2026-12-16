@@ -390,3 +390,14 @@ span.gloss-keywords mark {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
 }
+
+/* Give the preview its final size before the video or image loads, so jQuery
+   UI places it correctly (above the link when there is no room below) and it
+   does not grow over the link afterwards. Other shapes are letterboxed. */
+.ui-tooltip video,
+.ui-tooltip img {
+    width: 250px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
